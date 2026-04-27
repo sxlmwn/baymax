@@ -13,7 +13,7 @@ except ImportError:
 class OpenRouterEngine:
     def __init__(self):
         self.api_key = os.getenv("OPENROUTER_API_KEY")
-        self.model = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-2-70b-chat")
+        self.model = os.getenv("OPENROUTER_MODEL", "openai/gpt-3.5-turbo")
         self.base_url = "https://openrouter.ai/api/v1"
         self.system_prompt = self._get_system_prompt()
         

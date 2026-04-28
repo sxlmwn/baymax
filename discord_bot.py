@@ -25,6 +25,12 @@ user_conversations = {}
 
 @bot.event
 async def on_ready():
+    await bot.change_presence(
+        status=discord.Status.online,
+        activity=discord.Activity(
+            type=discord.ActivityType.watching, name="your health 🏥"
+        ),
+    )
     print(f"🤖 Baymax Discord Bot logged in as {bot.user}")
     print(f"✅ Ready to help on Discord!")
 
@@ -35,8 +41,16 @@ async def on_message(message):
     if message.author == bot.user:
         return
 
-    # Respond to mentions
-    if bot.user.mentioned_in(message):
+    print(f"DEBUG: Received message from {message.author}: {message.content}")
+
+    # Respond to mentions, DMs, or messages in a channel named 'baymax'
+    is_dm = isinstance(message.channel, discord.DMChannel)
+    is_baymax_channel = (
+        hasattr(message.channel, "name") and "baymax" in message.channel.name.lower()
+    )
+
+    if bot.user.mentioned_in(message) or is_dm or is_baymax_channel:
+        print(f"DEBUG: Triggered response for message: {message.content}")
         async with message.channel.typing():
             user_id = str(message.author.id)
 

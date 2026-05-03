@@ -20,13 +20,16 @@ class OpenRouterEngine:
 
     def __init__(self):
         self.api_key = os.getenv("GROQ_API_KEY")
-        self.model = os.getenv("GROQ_MODEL", "llama3-70b-8192")
+        self.model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
         self.client = None
 
         if not self.api_key:
             print("⚠️  Warning: GROQ_API_KEY not found in environment variables")
         else:
-            self.client = Groq(api_key=self.api_key)
+            try:
+                self.client = Groq(api_key=self.api_key, timeout=30.0)
+            except Exception as e:
+                print(f"⚠️  Warning: Failed to initialize Groq client: {e}")
 
         self.system_prompt = self._get_system_prompt()
 
